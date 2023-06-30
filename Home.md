@@ -14,6 +14,6 @@ Before creating a new ticket, please search the list of tickets to avoid duplica
 To create a new ticket to reflect an ask or an Idea, please visit and click ![image](https://github.com/bcgov/MFIN-Data-Catalogue/assets/26335003/87918ce1-a86c-40e9-8635-05ae1780b885).<br/>
 You will be presented with choices:<br/>
 ![image](https://github.com/bcgov/MFIN-Data-Catalogue/assets/26335003/2a3226f7-06b0-4351-95ce-8a04024c7d1d)<br/>
-Each choice has a template written in markdown; please do your best to complete the sections in the template.
-
-
+Each choice has a template written in markdown; please do your best to complete the sections in the template.<br/>
+<br/>
+Questions, concerns, feedback can be directed to the [Finance Data Catalogue Product Owner](mailto:Nicole.deGreef@gov.bc.ca).
