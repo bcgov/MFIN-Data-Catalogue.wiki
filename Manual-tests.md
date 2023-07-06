@@ -1,5 +1,3 @@
-# Manual tests
-
 Write manual tests here. Use the following template:
 
 > ## Name of feature being tested
