@@ -9,9 +9,7 @@ Automated tests do not evaluate how well a feature meets business needs. That is
 
 ## Types of tests
 
-The tests written for the data catalogue use the PHPUnit framework as recommended by Drupal[^1].
-
-[^1]: See [Automated testing](https://www.drupal.org/docs/develop/automated-testing) on Drupal.org
+The tests written for the data catalogue use the PHPUnit framework as [recommended by Drupal](https://www.drupal.org/docs/develop/automated-testing).
 
 ### Functional tests
 
@@ -33,9 +31,9 @@ Manual tests are a last resort. When there is no way to properly run a functiona
 
 ### Writing manual tests
 
- Manual tests should be written in a way that identifies the feature being tested, what steps to take to perform the test and what the user should see to validate the test[^2]. On the *Manual tests* wikipage, there is a template to use for writing tests.
+ Manual tests should be written in a way that identifies the feature being tested, what steps to take to perform the test and what the user should see to validate the test. On the *Manual tests* wikipage, there is a template to use for writing tests.
 
- [^2]: Behat has a good [example of how to write a test](https://docs.behat.org/en/v2.5/quick_intro.html#quick-intro-to-behat).
+>**Note**: Behat has a good [example of how to write a test](https://docs.behat.org/en/v2.5/quick_intro.html#quick-intro-to-behat).
 
 ## What to test
 
@@ -80,4 +78,28 @@ When you run tests, all tests previously written are also run. This is important
 ## Evaluating failures
 
 If a test fails, you need to debug why. Once you know what the issue is, decide how to proceed.
+
+```mermaid
+flowchart TD
+
+A(START <br> run test) --> B((fa:fa-circle-check pass<br> END))
+A -->C(fa:fa-circle-xmark Fail)
+C --> D[debug]
+D --> E(error in <br>config/code)
+E --> F[fix error]
+F --> A
+D --> G(has to be tested<br> on site)
+G --> H[write site test]
+H --> A
+D --> I(error in contrib)
+I --> J[submit issue]
+J --> K[report to <br> project team]
+K --> L[team decision]
+L --> M(no reasonable  <br> alternative to contrib)
+L --> O(there is a resonable alternative to contrib)
+O --> P[implement new solution]
+P-->A
+M --> N[write manual test]
+N -->A
+```
 
