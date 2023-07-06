@@ -11,7 +11,7 @@ Automated tests do not evaluate how well a feature meets business needs. That is
 
 The tests written for the data catalogue use the PHPUnit framework as recommended by Drupal[^1].
 
-[^1]: [Automated testing](https://www.drupal.org/docs/develop/automated-testing) on Drupal.org
+[^1]: See [Automated testing](https://www.drupal.org/docs/develop/automated-testing) on Drupal.org
 
 ### Functional tests
 
@@ -104,3 +104,4 @@ P-->A
 M --> N[write manual test]
 N -->A
 ```
+end
