@@ -81,27 +81,3 @@ When you run tests, all tests previously written are also run. This is important
 
 If a test fails, you need to debug why. Once you know what the issue is, decide how to proceed.
 
-```mermaid
-flowchart TD
-
-A(START <br> run test) --> B((fa:fa-circle-check pass<br> END))
-A -->C(fa:fa-circle-xmark Fail)
-C --> D[debug]
-D --> E(error in <br>config/code)
-E --> F[fix error]
-F --> A
-D --> G(has to be tested<br> on site)
-G --> H[write site test]
-H --> A
-D --> I(error in contrib)
-I --> J[submit issue]
-J --> K[report to <br> project team]
-K --> L[team decision]
-L --> M(no reasonable  <br> alternative to contrib)
-L --> O(there is a resonable alternative to contrib)
-O --> P[implement new solution]
-P-->A
-M --> N[write manual test]
-N -->A
-```
-end
