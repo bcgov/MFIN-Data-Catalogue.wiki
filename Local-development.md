@@ -1,0 +1,80 @@
+>**Note**: These instructions are for local development specific to the data catalogue.
+
+## Getting started
+
+1. follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development)
+2. get a copy of the data-base from another environment
+   > **Note**: we should have a section on how to get a copy of the DB out of OpenShift. Is this something Chris could contribute?
+3. `ddev import-db --src=/path-to-where-i-saved-the-db/myDb.sql.gz` //import the db
+4. `ddev drush cr` // clear caches
+5. `ddev drush cim -y` // import configurations (config sync)
+6. `ddev launch` // launch the site
+
+### Import files
+
+This step is optional. Usually you can do development work without getting the files.
+
+1. get a copy of the files from another environment
+   > **Note**: we should have a section on how to get a copy of the files out of OpenShift. Is this something Chris could contribute?
+2. `ddev import-files --src=/path-to-where-i-saved-the-files` //import the files
+3. `ddev drush cr` // clear caches
+
+> **Important**
+>
+> Files and data-bases are brought in for development. They are never pushed upstream.
+
+## update an existing local site
+
+1. `ddev start` // ddev has to be running
+2. `git pull` // get the latest
+3. `ddev composer install` // get any new modules or patches
+4. `ddev drush cr` // clear caches
+5. `ddev drush cim` // bring in any new config
+
+If you want new content, go get an updated DB and files. This often isn't necessary for development.
+
+> **TBD**: what is the relationship between `composer install` and `composer update` as far is bringing in updates to base-build is concerned?
+>
+## Additional packages
+
+The feature to download search results requires *php8.1-zip*. To make it available in your project:
+
+1. starting at the root of your project, edit `.ddev/config.yaml`
+2. add the line `webimage_extra_packages: [php8.1-zip]`
+3. save
+4.  `ddev restart` // in terminal
+
+## Add Solr
+
+These instructions assume:
+
+1. you have a local instance of the BC MFIN data catalogue running locally
+2. you are working with the latest release of the repo, this has the necessary Solr modules and config.
+
+This will install Solr for Drupal 9^. It has been tested and works with Drupal 10.1.0.
+
+1. `ddev get ddev/ddev-drupal9-solr && ddev restart` at the root of your project (see [ddev-drupal9-solr](https://github.com/ddev/ddev-drupal9-solr))
+2. `ddev describe` // see that solr service is running.
+
+### Solr settings in settings.local.php
+
+There are no Solr credentials tracked in git. The easiest way to manage the local Solr connection is to add it to the local settings file.
+
+If you are using the default ddev Solr set-up, add this to `/html/sites/default/settings.local.php`.
+
+``` php
+ // Solr server
+$config['search_api.server.solr'] = [
+  'backend_config' => [
+    'connector' => 'basic_auth',
+    'connector_config' => [
+      'scheme' => 'http',
+      'host' => 'solr',
+      'core' => 'dev',
+      'port' => '8983',
+    ],
+  ],
+];
+```
+
+Before you see any search results, you will need to index the site so Solr can build a DB. You can do this at `https://mySite.ddev.site/admin/config/search/search-api/index/default_index`
