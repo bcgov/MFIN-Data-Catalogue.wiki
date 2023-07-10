@@ -33,7 +33,6 @@ This step is optional. Usually you can do development work without getting the f
 
 If you want new content, go get an updated DB and files. This often isn't necessary for development.
 
-> **TBD**: what is the relationship between `composer install` and `composer update` as far is bringing in updates to base-build is concerned?
 >
 ## Additional packages
 
@@ -42,7 +41,7 @@ The feature to download search results requires *php8.1-zip*. To make it availab
 1. starting at the root of your project, edit `.ddev/config.yaml`
 2. add the line `webimage_extra_packages: [php8.1-zip]`
 3. save
-4.  `ddev restart` // in terminal
+4. `ddev restart` // in terminal
 
 ## Add Solr
 
