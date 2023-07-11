@@ -2,8 +2,8 @@
 
 ## Getting started
 
-1. follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development) except instead of creating a new Git repo and downloading the `bcbb-template` Composer file into it, clone the `MFIN-Data-Catalogue` repo.
-2. get a copy of the data-base from another environment
+1. Follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development) except instead of creating a new Git repo and downloading the `bcbb-template` Composer file into it, clone the `MFIN-Data-Catalogue` repo. Configure config sync.
+2. Get a copy of the database from another environment
    > **Note**: we should have a section on how to get a copy of the DB out of OpenShift. Is this something Chris could contribute?
 3. `ddev import-db --src=/path-to-where-i-saved-the-db/myDb.sql.gz` //import the db
 4. `ddev drush cr` // clear caches
