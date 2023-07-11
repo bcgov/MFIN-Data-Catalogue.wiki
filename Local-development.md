@@ -2,7 +2,7 @@
 
 ## Getting started
 
-1. follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development)
+1. follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development) except instead of creating a new Git repo and downloading the `bcbb-template` Composer file into it, clone the `MFIN-Data-Catalogue` repo.
 2. get a copy of the data-base from another environment
    > **Note**: we should have a section on how to get a copy of the DB out of OpenShift. Is this something Chris could contribute?
 3. `ddev import-db --src=/path-to-where-i-saved-the-db/myDb.sql.gz` //import the db
@@ -25,9 +25,9 @@ This step is optional. Usually you can do development work without getting the f
 
 ## update an existing local site
 
-1. `ddev start` // ddev has to be running
-2. `git pull` // get the latest
-3. `ddev composer install` // get any new modules or patches
+1. `git pull` // get the latest
+2. `ddev composer install` // get any new modules or patches
+3. `ddev start` // ddev has to be running
 4. `ddev drush cr` // clear caches
 5. `ddev drush cim` // bring in any new config
 
@@ -47,8 +47,8 @@ The feature to download search results requires *php8.1-zip*. To make it availab
 
 These instructions assume:
 
-1. you have a local instance of the BC MFIN data catalogue running locally
-2. you are working with the latest release of the repo, this has the necessary Solr modules and config.
+1. You have a local instance of `MFIN-Data-Catalogue` running locally
+2. You are working with the latest release of the repo, this has the necessary Solr modules and config.
 
 This will install Solr for Drupal 9^. It has been tested and works with Drupal 10.1.0.
 
