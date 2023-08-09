@@ -58,22 +58,15 @@ When you run tests, all tests previously written are also run. This is important
 1. in a terminal, go to the root of the project
 2. run `vendor/bin/phpunit html/modules/custom/bc_dc`
 
-> **QUESTION FOR LIAM**
-> How would you run this in ddev? I tried
->
-> ```
-> ddev vendor/bin/phpunit html/modules/custom/bc_dc
-> Error: unknown command "vendor/bin/phpunit" for "ddev"
->```
->
-> and
->
-> ```
-> vendor/bin/phpunit html/modules/custom/bc_dc
-> env: php: No such file or directory
->```
->
-> Not that I don't have php installed on the computer. I can only use what's available to ddev and the client may be in the same situation.
+If you are working in a local environment using ddev, do the following to run tests:
+
+1. in a terminal, go to the root of the project
+2. run `ddev ssh` // this puts you in ddev's terminal
+3. run `vendor/bin/phpunit html/modules/custom/bc_dc` // runs the tests
+5. run `logout` // gets you out of ddev terminal and back to the project
+
+
+
 
 ## Evaluating failures
 
