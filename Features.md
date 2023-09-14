@@ -7,3 +7,4 @@ There is a text field called `field_schedule_code` that gets it's value from cus
 You can find the code at `html/modules/custom/bc_dc/bc_dc.module`.
 
 >**Note**: for information on how the information schedule is put together, see Working with taxonomies > Information schedule (`node/53`) in the data catalogue documentation.
+`
