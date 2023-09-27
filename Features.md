@@ -6,3 +6,12 @@ Each information schedule has its own number, stored in `field_schedule_code`. T
 
 >**Note**: for information on how the information schedule is put together, see Working with taxonomies > Information schedule (`node/53`) in the data catalogue documentation.
 `
+
+## Update interval
+
+What do future developers need to know about how this works?
+
+### known issues
+
+The update interval uses a cron task to send a message every Sunday with all the metatata records requiring review within the next 30 days or are overdue. The assumption is that this will never be a high volume of email messages. If messages fail to send, investigate if it is because of a failure of the cron task. A high volume of messages will require a queue worker to be set up.
+
