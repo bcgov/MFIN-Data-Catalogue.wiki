@@ -1,3 +1,15 @@
+## Creating a record
+
+Metadata records are a content type like any other in Drupal. How they get created and edited (built) differs from the Drupal default.
+
+Staff create records using a [webform](https://www.drupal.org/project/webform) on the dashboard. The _[Webform content creator module](https://www.drupal.org/project/webform_content_creator)_ uses the fields from the webform to create a record with the title and the Office of Primary Responsibility pre-populated. Using a webform allows us to control the values that go into a record when it is created. It is also a better user experience, as the record appears in the _My unpublished records_ view immediately. Once the node is created, we no longer need the webform submission. It gets auto-deleted 24 hours after creation.
+
+## Building a record
+
+The typical Drupal _Node edit_ form is not available to users. Instead, build sections are used. By dividing the input fields into sections, it allows users to work on a record one section at a time without having to fill in all the required fields. If we used node edit, people would have to fill in all the required fields prior to saving a draft. This can be frustrating to staff and can result in people entering inaccurate data so the form can be saved.
+
+The build pages are custom view modes and form modes. On the form display settings for the `data_set` content type, add the fields you need in a particular form mode.
+
 ## Information schedule
 
 The information schedule is managed by fields on a term in the _Information schedule_ vocabulary.
