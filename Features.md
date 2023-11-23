@@ -30,3 +30,21 @@ Every Sunday, the web site will email authors a reminder with the link of each `
 ### Known issues
 
 All of the sending is done by a call in `bc_dc_cron()`. The assumption is that this will never be a high volume of email messages. If messages fail to send, investigate if it is because of a failure of the cron task. A high volume of messages will require a queue worker to be set up to do the sending.
+
+## Restricting access to a metadata record
+
+The [_Taxonomy Access Control Lite_](https://www.drupal.org/project/tac_lite) is used to control access to a metadata record. Typically tac_lite works by assigning a taxonomy to a content type and a user. If the term on the user and on the node match, access is granted.
+
+For the data catalogue, this wouldn’t work because of the requirement that the OPR always has access to their content, in other instances the public, BC government employees or members of another branch or branches may have access.
+
+There is custom code that extends tac_lite. This allows administrators to restrict the access check to specific fields.
+
+On the node, the fields `field_primary_responsibility_org` and `field_visibility` both reference the taxonomy _Organization_.
+
+On the tac_lite settings page, `manage > configuration > people > Access by Taxonomy`, restrict access check to specified fields as needed per schema. In each schema, grant permissions to the term for each role as needed.
+
+> [!WARNING]
+>Because the settings for access control have a dependency on taxonomy terms, which are content,  the settings for _Access by taxonomy_ are not tracked in config.
+
+> [!CAUTION]
+> For this feature to work as designed, the taxonomy `organization` has to be flat. [_Taxonomy Max Depth_](https://www.drupal.org/project/taxonomy_max_depth) is used to ensure no additional levels can be added. Adding additional levels will break the feature.
