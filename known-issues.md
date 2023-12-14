@@ -13,3 +13,24 @@ The problem is, if anyone ever changes any of those term labels, the functionali
 If either of those terms changes, the preprocessor for the `dc_theme` will need to be updated to match.
 
 A [feature request](https://github.com/bcgov/MFIN-Data-Catalogue/issues/250) has been submitted to have fields in the UI control visibility field display.
+
+## Mismatch between machine names and labels on some fields
+
+In the early stages of the project, the asumption was made that we are working with entities called _Data sets_, as the project progressed, it made more sense to call the entities in the data catalogue _Metadata records_ as the app holds metadata about data sets that reside elsewhere. When this change happened, development was too far along to change machine names. An attempt was made, however it failed. See [issue #259](https://github.com/bcgov/MFIN-Data-Catalogue/issues/259) for details.
+
+### Metadata Record
+
+`field_data_set_type` is the item type
+`field_data_sets_used` is the items used
+
+These two attributes above pertain to more than one type of item that can be catalogued (Form, Data, Report) so they should not have "data_set" in the name.
+
+Data Dictionary:
+
+- `field_column_type`
+
+- `field_instance_of`
+
+- `field_metadata_type`
+
+Note that these are inconsistently named. Other data dictionary machine names use the work _Column_ to differentiate them from data set fields.
