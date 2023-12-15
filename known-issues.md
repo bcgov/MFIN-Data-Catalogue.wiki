@@ -18,14 +18,14 @@ A [feature request](https://github.com/bcgov/MFIN-Data-Catalogue/issues/250) has
 
 In the early stages of the project, the asumption was made that we are working with entities called _Data sets_, as the project progressed, it made more sense to call the entities in the data catalogue _Metadata records_ as the app holds metadata about data sets that reside elsewhere. When this change happened, development was too far along to change machine names. An attempt was made, however it failed. See [issue #259](https://github.com/bcgov/MFIN-Data-Catalogue/issues/259) for details.
 
-### Metadata Record
+**At the Metadata Record level:**
 
 `field_data_set_type` is the item type
 `field_data_sets_used` is the items used
 
 These two attributes above pertain to more than one type of item that can be catalogued (Form, Data, Report) so they should not have "data_set" in the name.
 
-Data Dictionary:
+**At the Data Dictionary level:**
 
 - `field_column_type`
 
