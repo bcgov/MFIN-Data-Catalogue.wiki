@@ -20,10 +20,11 @@ In the early stages of the project, the asumption was made that we are working w
 
 **At the Metadata Record level:**
 
-`field_data_set_type` is the item type
-`field_data_sets_used` is the items used
+- `field_data_set_type` represents the item type being catalogued
 
-These two attributes above pertain to more than one type of item that can be catalogued (Form, Data, Report) so they should not have "data_set" in the name.
+- `field_data_sets_used` represents the items used to build the item being catalogued
+
+These two attributes above pertain to more than one type of item that can be catalogued (Form, Data, Report) so ideally they should not have included "data_set" in the name.
 
 **At the Data Dictionary level:**
 
@@ -33,4 +34,4 @@ These two attributes above pertain to more than one type of item that can be cat
 
 - `field_metadata_type`
 
-Note that these are inconsistently named. Other data dictionary machine names use the work _Column_ to differentiate them from data set fields.
+Note that these are inconsistently named. Other data dictionary machine names use the word _column_ to differentiate them from data set fields.
