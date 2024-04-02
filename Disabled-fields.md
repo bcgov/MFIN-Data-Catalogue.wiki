@@ -1,6 +1,6 @@
 ## Authoritative info
 
-**Field**: field_authoritative_info
+**Field**: `field_authoritative_info`
 
 This field has been hidden from use. There are plans to use it at some point in the near future, so it was not removed completely.
 
