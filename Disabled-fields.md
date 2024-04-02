@@ -23,6 +23,6 @@ To show the number of authoritative records on the _metadata metrics report_:
 4. in the settings, give it the class `card`
 5. click update and save
 
-
+Export config and deploy
 
 
