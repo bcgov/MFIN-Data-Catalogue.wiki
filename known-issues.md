@@ -35,3 +35,6 @@ These two attributes above pertain to more than one type of item that can be cat
 - `field_metadata_type`
 
 Note that these are inconsistently named. Other data dictionary machine names use the word _column_ to differentiate them from data set fields.
+
+## Documentation search searches all books
+The documentation pages are implemented using the `book` module. This is the only use of `book` on the site. The search feature for the documentation limits the search to all books. If another book is created in the future and it should not be included in the documentation search, the search will need to be updated to filter by book ID; see [Instructions for creating a `search_api` processor](https://www.drupal.org/project/search_api/issues/3009668#comment-14410607).
