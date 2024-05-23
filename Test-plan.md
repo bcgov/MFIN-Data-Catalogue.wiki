@@ -55,6 +55,8 @@ Write steps to test the feature under circumstances where it should not work. Fo
 
 When you run tests, all tests previously written are also run. This is important for integration testing.
 
+Before you can run tests, certain environment variables need to be setup. `SIMPLETEST_BASE_URL` and `DTT_BASE_URL` need to be set to the base URL of the site, such as https://test.cat.data.fin.gov.bc.ca/. To run kernel tests `SIMPLETEST_DB` needs to be set to a database access URL `pgsql://USER:PASS@HOST/DATABASE`. These can also be set in `phpunit.xml`.
+
 1. in a terminal, go to the root of the project
 2. run `vendor/bin/phpunit html/modules/custom/bc_dc`
 
