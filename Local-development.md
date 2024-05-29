@@ -23,7 +23,7 @@ This step is optional. Usually you can do development work without getting the f
 >
 > Files and data-bases are brought in for development. They are never pushed upstream.
 
-## update an existing local site
+## Update an existing local site
 
 1. `git pull` // get the latest
 2. `ddev composer install` // get any new modules or patches
@@ -31,7 +31,11 @@ This step is optional. Usually you can do development work without getting the f
 4. `ddev drush cr` // clear caches
 5. `ddev drush cim` // bring in any new config
 
-If you want new content, go get an updated DB and files. This often isn't necessary for development.
+## Importing a database from OpenShift
+
+1. Login to OpenShift CLI with the OpenShift token
+2. `oc project [project licence plate]` // go to the project
+3. `(oc exec -i deployment/mfin-data-catalogue-drupal -- pg_dump --no-owner --no-acl -h $DBHOST -U $DBUSER $DBNAME | grep -v "EXTENSION.*pgaudit") > "database-$1-$2.sql"`
 
 >
 ## Additional packages
