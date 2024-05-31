@@ -54,3 +54,7 @@ Every Sunday, the web site will email authors a reminder with the link of each `
 ### Known issues
 
 All of the sending is done by a call in `bc_dc_cron()`. The assumption is that this will never be a high volume of email messages. If messages fail to send, investigate if it is because of a failure of the cron task. A high volume of messages will require a queue worker to be set up to do the sending.
+
+## Adding data columns by file import
+
+Data columns can be added to the data dictionary of a metadata record from section 6 of the build page. Users can download the current columns or a sample file, make edits, then upload. The uploaded columns will replace the existing ones. The code for this is in `BcDcAddColumnsForm`. The import runs in batches; by default, it adds 50 columns per batch. The batch size can be configured on `admin/config/data-catalogue`. Every batch will create a new draft revision (these will get cleaned-up by the pruner after the updated metadate records is published).
