@@ -98,3 +98,8 @@ M --> N[write manual test]
 N -->A
 ```
 
+## Clean-up
+
+There is a custom Drush command to remove tables left-over from testing. When running the command, provide the URL for the database; example:
+
+`drush bcdc:clean-test-tables pgsql://user:pass@localhost/db`
