@@ -33,8 +33,8 @@ This step is optional. Usually you can do development work without getting the f
 
 ## Importing a database from OpenShift
 
-1. Login to OpenShift CLI with the OpenShift token
-2. `oc project [project licence plate]` // go to the project
+1. Login to [OpenShift CLI](https://docs.redhat.com/en/documentation/openshift_container_platform/4.8/html/cli_tools/openshift-cli-oc) with the OpenShift token. You can copy a login command from https://oauth-openshift.apps.silver.devops.gov.bc.ca/oauth/token/request.
+2. `oc project [project licence plate]` // go to the project https://console.apps.silver.devops.gov.bc.ca/topology/all-namespaces?project-name=catalogue
 3. `(oc exec -i deployment/mfin-data-catalogue-drupal -- pg_dump --no-owner --no-acl -h $DBHOST -U $DBUSER $DBNAME | grep -v "EXTENSION.*pgaudit") > "database-$1-$2.sql"`
 
 ## Additional packages
