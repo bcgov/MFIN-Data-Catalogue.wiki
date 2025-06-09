@@ -2,10 +2,10 @@
 
 ## Getting started
 
-1. Follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development) except instead of creating a new Git repo and downloading the `bcbb-template` Composer file into it, clone the `MFIN-Data-Catalogue` repo. Configure config sync.
+1. Follow the [instructions for setting up a site locally with ddev](https://github.com/bcgov/bcbb/wiki/Local-development) except instead of creating a new Git repo and downloading the `bcbb-template` Composer file into it, clone the `MFIN-Data-Catalogue` repo. [Configure config sync](https://github.com/bcgov/bcbb/wiki/Local-development#set-up-config-sync).
 2. Get a copy of the database from another environment
    > **Note**: we should have a section on how to get a copy of the DB out of OpenShift. Is this something Chris could contribute?
-3. `ddev import-db --src=/path-to-where-i-saved-the-db/myDb.sql.gz` //import the db
+3. `ddev import-db --file=/path-to-where-i-saved-the-db/myDb.sql.gz` //import the db
 4. `ddev drush cr` // clear caches
 5. `ddev drush cim -y` // import configurations (config sync)
 6. `ddev launch` // launch the site
@@ -37,7 +37,6 @@ This step is optional. Usually you can do development work without getting the f
 2. `oc project [project licence plate]` // go to the project
 3. `(oc exec -i deployment/mfin-data-catalogue-drupal -- pg_dump --no-owner --no-acl -h $DBHOST -U $DBUSER $DBNAME | grep -v "EXTENSION.*pgaudit") > "database-$1-$2.sql"`
 
->
 ## Additional packages
 
 The feature to download search results requires *php8.1-zip*. To make it available in your project:
