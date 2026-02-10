@@ -16,4 +16,4 @@ You will be presented with choices:<br/>
 ![image](https://github.com/bcgov/MFIN-Data-Catalogue/assets/26335003/2a3226f7-06b0-4351-95ce-8a04024c7d1d)<br/>
 Each choice has a template written in markdown; please do your best to complete the sections in the template.<br/>
 <br/>
-Questions, concerns, feedback can be directed to the [Finance Data Catalogue Product Owner](mailto:Nicole.deGreef@gov.bc.ca).
+Questions, concerns, feedback can be directed to the team via the [Finance Data Catalogue Service Portal](https://fincsp.atlassian.net/servicedesk/customer/portal/12/group/63).
