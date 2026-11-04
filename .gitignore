@@ -1,0 +1,6 @@
+# Ignore directories that might still contain (untracked) content from 
+#    the Drupal side.
+/html
+/private
+/recipes
+/vendor
